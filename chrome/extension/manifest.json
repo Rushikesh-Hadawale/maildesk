@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "MailDesk \u00b7 Email Classification",
+  "version": "1.0.0",
+  "description": "Organize Gmail messages and review suggested replies.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtN4zC6jAIRaCtG0ptWe1urX11UHHWo0uFTJppz2GGLoNW9sG+6KZZBeJpy++WTGg0CnPM/VY6m3T77Obr6XW10epQ4KAiMntqYhJHJLHhAbMGrj5pI/ZpMt6TwWukGWOpjxJwpAlv09oRR62lsomog5HBgBmx7lizkcnjO+TWZy4aSgS8f6Ro9Ditdx7kk43NDlXbrAQoDJF0VvmtiOlT3Yd9a2CFn1VEgNShsn+r1MHcx1eM21nYgo6YpyCzFI1zgFBfhPFhTF4Dz+egIw4++V97FBr3yHHsQ2l6eiTtAg5ChADG6umYrvqESp5TxUblGlLNa5uHuRGVpVDAw4GqwIDAQAB",
+  "permissions": [
+    "identity"
+  ],
+  "host_permissions": [
+    "https://gmail.googleapis.com/*"
+  ],
+  "action": {
+    "default_title": "Open MailDesk"
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "oauth2": {
+    "client_id": "REPLACE_ME.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.modify"
+    ]
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
