@@ -1,0 +1,32 @@
+{
+  "manifest_version": 2,
+  "name": "MailDesk \u00b7 Email Classification",
+  "version": "1.3.3",
+  "description": "Organize Gmail messages and review suggested replies.",
+  "permissions": [
+    "identity",
+    "storage",
+    "https://gmail.googleapis.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "open.js"
+    ],
+    "persistent": false
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "browser_action": {
+    "default_title": "Open MailDesk"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "maildesk-viva@extensions.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

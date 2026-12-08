@@ -1,0 +1,82 @@
+:root{color-scheme:light;--ink:#173b36;--line:#cbd6cd;--paper:#f8f8f0;--muted:#53665e;--green:#154c41}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}header{background:var(--ink);color:white;padding:15px 3vw;display:flex;align-items:center;gap:20px}header strong{font-size:23px;letter-spacing:-1px}header i{display:inline-grid;place-items:center;background:#f7ba71;color:#173b36;width:31px;height:31px;border-radius:9px;font-style:normal}header span{margin-left:auto}header a{color:#fff}main{display:grid;grid-template-columns:190px minmax(330px,1fr) minmax(340px,1fr);min-height:92vh}aside,.list,.reader{padding:25px 20px}aside{background:#eaf0e6}h1,h2,h3{line-height:1.15}h1{font:normal 44px/1.1 Georgia,serif;letter-spacing:-2px;margin:8px 0}h2{font-size:22px}aside h2,.eyeline{font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.eyeline{font-weight:bold;color:#597467}button,input,textarea{font:inherit}button{color:var(--ink);background:white;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}button:hover{background:#e3ece1}button:disabled{opacity:.5;cursor:default}aside button{display:block;width:100%;margin:5px 0;text-align:left}nav button{background:none;border-color:transparent}nav button.active,#connect,#save{background:var(--green);color:white}input,textarea{background:white;border:1px solid var(--line);padding:10px;border-radius:8px;color:var(--ink)}.tools{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0}.tools input{width:100%}.list{border-right:1px solid var(--line)}#rows button{border:0;border-top:1px solid var(--line);background:transparent;border-radius:0;width:100%;text-align:left;padding:13px 4px}#rows button:hover,#rows button.selected{background:#e8efe4}#rows b,#rows small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rows small,#sender,#status,#note,#feedback{color:var(--muted)}.tag{display:inline-block;background:#e8e7cd;padding:1px 8px;border-radius:5px;font-size:12px}.reader{background:#fffefa;overflow-wrap:anywhere;min-width:0}.stamp{font-size:38px;color:#b5763a}#empty{padding:12vh 14px}pre{font:inherit;white-space:pre-wrap;max-height:45vh;overflow:auto}textarea,#recipient{width:100%;margin:5px 0 12px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}footer{display:flex;gap:10px;align-items:center;margin:12px 0}[hidden]{display:none!important}.guide{max-width:800px;margin:30px auto;padding:20px}.guide li{margin:12px 0}.guide a{color:#164f43}.guide input{width:100%}dialog{border:1px solid var(--line);border-radius:14px;padding:24px;color:var(--ink);background:var(--paper);width:min(460px,90vw)}dialog::backdrop{background:#112b2770}dialog label,dialog input{display:block;width:100%;margin:5px 0}
+
+aside a#connect{display:block;text-decoration:none;margin:5px 0;padding:7px 12px;border:1px solid var(--line);border-radius:8px} #status.error{color:#8b341d;font-weight:600}
+
+/* Each mailbox pane owns its scroll position. The setup page keeps normal page scrolling. */
+.workspace {height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.workspace header {flex:none}
+.workspace main {flex:1;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden}
+.workspace aside,.reader {overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.list {display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.list > :not(#rows) {flex:none}
+#rows {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;overflow-anchor:none}
+#message {max-height:none;overflow:visible}
+#back {display:none}
+#choices {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#subject:focus {outline:none}
+@media(max-width:900px) {
+  .workspace main {grid-template-columns:150px minmax(0,1fr)}
+  .reader {display:none}
+  main.reading .list {display:none}
+  main.reading .reader {display:block}
+  #back {display:inline-block;margin-bottom:14px}
+}
+@media(max-width:600px) {
+  .workspace main {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .workspace aside {max-height:27dvh;padding:8px 12px}
+  aside nav {display:flex;flex-wrap:wrap}
+  aside nav button {width:auto;margin:0}
+  aside hr,aside h2 {display:none}
+  aside > button,aside a#connect {display:inline-block;width:auto}
+  main.reading {grid-template-rows:minmax(0,1fr)}
+  main.reading aside {display:none}
+  h1 {font-size:34px}
+}
+@media(max-height:620px) {
+  .list {padding-top:8px;padding-bottom:6px}
+  .list h1 {font-size:27px}
+  .tools,#status,footer {margin:4px 0}
+}
+
+.list {padding:20px clamp(12px,1.5vw,22px) 9px}
+.list h1 {font:normal clamp(27px,2.4vw,36px)/1.1 Georgia,serif;letter-spacing:-1px;margin:0 0 5px}
+#status {font-size:13px;margin:0;line-height:1.45;overflow-wrap:anywhere}
+.tools {margin:12px 0}
+#rows button {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:12px 6px}
+#rows button .tag {grid-area:1/2;align-self:center;font-size:11px;max-width:80px}
+#rows button b,#rows button small:last-child {grid-column:1/-1}
+#rows button small {font-size:12px}
+#rows button b {font-size:15px;line-height:1.4}
+#rows button.selected {box-shadow:inset 3px 0 var(--green)}
+#pages {justify-content:space-between;font-size:12px;margin:8px 0 0}
+#pages button {padding:4px 10px}
+#summaryCard {background:#ebf2e9;border-radius:9px;padding:12px 15px;margin:12px 0}
+#summaryCard h3 {margin:0 0 4px;font-size:13px}
+#summary {margin:0;line-height:1.5}
+#message.collapsed {max-height:5.6em;line-height:1.4;overflow:hidden}
+#toggleBody {font-size:13px;color:var(--green);padding:3px 9px}
+#detail hr {margin:14px 0}
+#detail h3,#note {margin:8px 0}
+#note {font-size:13px}
+
+#message:not(.collapsed) {max-height:min(45dvh,26rem);overflow:auto;overscroll-behavior:contain}
+
+@media(min-width:901px) {
+  .workspace main {grid-template-columns:180px minmax(290px,.86fr) minmax(390px,1.14fr)}
+}
+.replySection {margin-top:26px;padding:22px 0 8px;border-top:1px solid var(--line);display:grid;gap:16px}
+#detail #replyHeading {margin:0;font:normal 25px/1.25 Georgia,serif;letter-spacing:-.5px}
+.replySection #choices,.replySection #note,.replySection #feedback {margin:0}
+.replySection #choices:empty,.replySection #note:empty,.replySection #feedback:empty {display:none}
+#recipientLabel {display:grid;grid-template-columns:max-content minmax(0,1fr);white-space:nowrap;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;color:var(--muted)}
+#recipient {min-width:0;margin:0;padding:4px 0;border:0;background:transparent;border-radius:0;color:var(--ink)}
+#draftEditor {position:relative;min-width:0;border:1px solid #acbfb4;border-radius:12px;background:white}
+#draftEditor:focus-within {outline:2px solid var(--green);outline-offset:2px}
+#draftMeasure,#draft {font:400 16px/1.65 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:8;padding:clamp(15px,1.6vw,24px);border:0;margin:0}
+#draftMeasure {visibility:hidden;min-height:clamp(220px,32dvh,290px);pointer-events:none}
+#draft {position:absolute;inset:0;width:100%;height:100%;background:transparent;color:var(--ink);resize:none;overflow:hidden;outline:none}
+#save {justify-self:start;min-height:42px;padding:9px 16px}
+@media(max-width:600px) {
+  .replySection {margin-top:20px;gap:14px}
+  #draftMeasure {min-height:210px}
+}
